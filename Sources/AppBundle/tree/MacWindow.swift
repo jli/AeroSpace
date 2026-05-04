@@ -135,6 +135,12 @@ final class MacWindow: Window {
                 let absolutePoint = topLeftCorner - monitorRect.topLeftCorner
                 prevUnhiddenProportionalPositionInsideWorkspaceRect =
                     CGPoint(x: absolutePoint.x / monitorRect.width, y: absolutePoint.y / monitorRect.height)
+                // Refresh lastFloatingSize from the live AX rect so unhideFromCorner's coerceIn
+                // (added in 8134ad00) clamps against the window's actual current dimensions
+                // rather than a size cached at window-detect time. Otherwise, when a monitor
+                // disconnect shrinks the workspace below the cached size, every unhide pins
+                // the window to the workspace's top-left corner.
+                lastFloatingSize = windowRect.size
             }
         }
         let p: CGPoint
